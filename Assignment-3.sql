@@ -1,0 +1,79 @@
+CREATE DATABASE assignment4 ;
+
+USE assignment4;
+
+CREATE TABLE Student(
+   RN INT PRIMARY KEY,
+   STUDENT_NAME VARCHAR(30),
+   ADDRESS VARCHAR(50),
+   MARKS INT,
+   DOB DATE,
+   BATCH_CODE INT
+
+);
+CREATE TABLE Batch(
+   BATCH_CODE INT PRIMARY KEY,
+BATCH_NAME VARCHAR(30),
+   DURATION VARCHAR(20),
+   DESCRIPTION VARCHAR(50),
+   TRAINER_ID  INT
+);
+CREATE TABLE Fees(
+   FEES_PAID INT,
+   DATE_PAID DATE,
+   RN INT
+);
+CREATE TABLE Trainer(
+   TRAINER_ID INT PRIMARY KEY,
+   TRAINER_NAME VARCHAR(30),
+   ADDRESS VARCHAR(50),
+   QUALIFICATION VARCHAR(30),
+   EXPERIENCE INT,
+   DOMAIN VARCHAR(30)
+);
+INSERT INTO Trainer VALUES
+(1,'Rohit','Delhi','MCA',5,'Java'),
+(2,'Amit','Mumbai','BTech',7,'Python');
+INSERT INTO Batch VALUES
+(101,'Java Full Stack','6 Months', 'Java Course',1),
+(102,'Python Full Stack','5 Months','Python Course',2);
+INSERT INTO Student VALUES
+(1,'Aman','Delhi',85,'2003-05-12',101),
+(2,'Rahul','Mumbai',78,'2002-07-10',102);
+INSERT INTO Fees VALUES
+(25000,'2026-05-01',1),
+(30000,'2026-05-03',2);
+
+SELECT * FROM Student;
+SELECT * FROM Batch;
+SELECT * FROM Trainer;
+SELECT * FROM Fees;
+
+-- Q1
+SELECT Student.STUDENT_NAME,
+Student.ADDRESS,
+Batch.BATCH_CODE,
+Batch.BATCH_NAME,
+Trainer.TRAINER_NAME,
+Batch.DURATION
+FROM Student
+JOIN Batch
+ON Student.BATCH_CODE=Batch.BATCH_CODE
+JOIN Trainer
+ON Batch.TRAINER_ID=Trainer.TRAINER_ID;
+
+-- Q2
+SELECT Student.STUDENT_NAME,
+Fees.FEES_PAID,
+Fees.DATE_PAID
+FROM Student
+JOIN Fees
+ON Student.RN=Fees.RN;
+
+-- Q3
+SELECT
+Batch.BATCH_CODE,
+Batch.NAME AS BATCH_NAME,
+Trainer.* FROM Batch JOIN Trainer ON Batch.TRAINER_ID=Trainer.TRAINER_ID;
+
+
